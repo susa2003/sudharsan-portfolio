@@ -18,6 +18,8 @@ export default [
         window: "readonly",
         document: "readonly",
         console: "readonly",
+        fetch: "readonly",
+        URL: "readonly",
         setTimeout: "readonly",
         clearTimeout: "readonly",
         setInterval: "readonly",

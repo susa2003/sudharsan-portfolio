@@ -1,44 +1,95 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView, useMotionValue, useSpring } from "framer-motion";
+import { animate } from "framer-motion";
 
 /**
  * AnimatedCounter
  * ----------------------------------------------------------------------------
- * Animates a number counting up from 0 to `value` once it scrolls into
- * view, using a Framer Motion spring for a natural deceleration curve
- * (rather than a linear setInterval count). Fires once via `useInView`.
+ * Animates a verified numeric metric from 0 to `value` once visible in the
+ * viewport. Falls back immediately to `value` when `prefers-reduced-motion`
+ * is enabled or if IntersectionObserver is unavailable, preventing counters
+ * from ever remaining stuck at `0`.
  *
- * @param {number} value - target integer to count up to
- * @param {string} suffix - appended after the number (e.g. "+")
- * @param {number} duration - approximate animation duration in seconds
+ * @param {number} value - target number
+ * @param {string} suffix - optional suffix appended after the number
+ * @param {number} duration - animation duration in seconds
+ * @param {number} decimals - decimal places to display (default 0)
  */
-function AnimatedCounter({ value, suffix = "", duration = 1.8, className }) {
+function AnimatedCounter({
+  value,
+  suffix = "",
+  duration = 1.1,
+  decimals = 0,
+  className,
+}) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
-  const [displayValue, setDisplayValue] = useState(0);
-
-  const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, {
-    duration: duration * 1000,
-    bounce: 0,
-  });
+  const hasAnimatedRef = useRef(false);
+  const [displayValue, setDisplayValue] = useState(value);
 
   useEffect(() => {
-    if (isInView) {
-      motionValue.set(value);
+    const node = ref.current;
+    if (!node) return undefined;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      setDisplayValue(value);
+      return undefined;
     }
-  }, [isInView, value, motionValue]);
 
-  useEffect(() => {
-    const unsubscribe = springValue.on("change", (latest) => {
-      setDisplayValue(Math.round(latest));
-    });
-    return unsubscribe;
-  }, [springValue]);
+    let controls;
+
+    const runAnimation = () => {
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
+      setDisplayValue(0);
+      controls = animate(0, value, {
+        duration,
+        ease: [0.16, 1, 0.3, 1],
+        onUpdate: (latest) => {
+          setDisplayValue(
+            decimals > 0
+              ? Number(latest.toFixed(decimals))
+              : Math.round(latest)
+          );
+        },
+      });
+    };
+
+    const rect = node.getBoundingClientRect();
+    const isInitiallyVisible =
+      rect.top < window.innerHeight && rect.bottom > 0;
+
+    if (isInitiallyVisible) {
+      runAnimation();
+      return () => controls?.stop();
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          runAnimation();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      controls?.stop();
+    };
+  }, [value, duration, decimals]);
+
+  const formatted =
+    decimals > 0 ? Number(displayValue).toFixed(decimals) : displayValue;
 
   return (
     <span ref={ref} className={className}>
-      {displayValue}
+      {formatted}
       {suffix}
     </span>
   );

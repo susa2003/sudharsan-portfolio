@@ -10,7 +10,7 @@ import { cn } from "../../utils/cn";
  * @param {"neutral"|"primary"|"success"|"outline"} variant
  * @param {boolean} pulse - shows an animated dot before the label (status use)
  */
-function Badge({ children, variant = "neutral", pulse = false, icon: Icon, className, ...rest }) {
+function Badge({ children, variant = "neutral", pulse = false, wrap = false, icon: Icon, className, ...rest }) {
   const variants = {
     neutral:
       "bg-white/5 text-text-secondary border border-border-glass",
@@ -25,7 +25,8 @@ function Badge({ children, variant = "neutral", pulse = false, icon: Icon, class
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-xs font-medium tracking-wide whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-xs font-medium tracking-wide",
+        wrap ? "whitespace-normal leading-snug" : "whitespace-nowrap",
         "backdrop-blur-sm transition-colors duration-300",
         variants[variant] ?? variants.neutral,
         className
@@ -33,7 +34,7 @@ function Badge({ children, variant = "neutral", pulse = false, icon: Icon, class
       {...rest}
     >
       {pulse && (
-        <span className="relative flex h-1.5 w-1.5">
+        <span className="relative flex h-1.5 w-1.5 shrink-0">
           <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-success" />
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
         </span>

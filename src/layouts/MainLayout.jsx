@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 import Container from "../components/Container/Container";
@@ -10,17 +10,17 @@ import { navLinks, owner } from "../data/portfolioData";
  * MainLayout
  * ----------------------------------------------------------------------------
  * Page shell shared by the entire site:
- *  - Skip-to-content link (accessibility — keyboard users can bypass nav)
- *  - Sticky glass navbar that gains a solid backdrop after scroll
- *  - Mobile slide-down menu with focus-safe close on link click
+ *  - Skip-to-content link for keyboard navigation
+ *  - Sticky glass navbar with active section indicator
+ *  - Accessible mobile slide-down menu with Escape key handling
  *  - <main> landmark wrapping all section children
  *  - Footer
- *
- * @param {React.ReactNode} children - the section components (Hero, About, ...)
  */
 function MainLayout({ children }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const menuToggleRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -29,11 +29,47 @@ function MainLayout({ children }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll while mobile menu is open
+  // Track active section in viewport for nav highlighting
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+
+    const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Lock body scroll & close mobile menu on Escape
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMobileMenuOpen]);
 
@@ -49,17 +85,23 @@ function MainLayout({ children }) {
       {/* -------------------------------------------------------------- NAVBAR */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          isScrolled ? "py-3" : "py-5"
+          isScrolled ? "py-3" : "py-4 sm:py-5"
         }`}
       >
         <Container>
           <div
-            className={`flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500 ${
-              isScrolled ? "glass-surface" : "bg-transparent"
+            className={`flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-5 sm:py-3 ${
+              isScrolled || isMobileMenuOpen
+                ? "glass-surface"
+                : "bg-transparent"
             }`}
           >
             <a
               href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
               className="font-display text-lg font-bold tracking-tight text-text-primary"
               aria-label={`${owner.name} — home`}
             >
@@ -67,17 +109,25 @@ function MainLayout({ children }) {
             </a>
 
             <nav aria-label="Primary" className="hidden md:block">
-              <ul className="flex items-center gap-8">
-                {navLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="text-sm font-medium text-text-secondary transition-colors duration-300 hover:text-primary"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
+              <ul className="flex items-center gap-6 lg:gap-8">
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        aria-current={isActive ? "location" : undefined}
+                        className={`text-sm font-medium transition-colors duration-300 ${
+                          isActive
+                            ? "text-primary"
+                            : "text-text-secondary hover:text-primary"
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
 
@@ -88,6 +138,7 @@ function MainLayout({ children }) {
             </div>
 
             <button
+              ref={menuToggleRef}
               type="button"
               className="glass-surface flex h-10 w-10 items-center justify-center rounded-xl text-text-primary md:hidden"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
@@ -95,7 +146,11 @@ function MainLayout({ children }) {
               aria-controls="mobile-menu"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
             >
-              {isMobileMenuOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
+              {isMobileMenuOpen ? (
+                <FiX className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <FiMenu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </Container>
@@ -108,11 +163,14 @@ function MainLayout({ children }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden md:hidden"
             >
-              <Container className="pt-3">
-                <nav aria-label="Mobile" className="glass-surface rounded-2xl p-5">
+              <Container className="pt-2">
+                <nav
+                  aria-label="Mobile"
+                  className="rounded-2xl border border-border-glass bg-bg-elevated/95 p-4 shadow-glass backdrop-blur-xl"
+                >
                   <ul className="flex flex-col gap-1">
                     {navLinks.map((link) => (
                       <li key={link.href}>

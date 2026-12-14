@@ -1,8 +1,7 @@
 /**
  * portfolioData.js
  * ----------------------------------------------------------------------------
- * Single source of truth for all portfolio content. Every section pulls from
- * here so copy/content updates never require touching component code.
+ * Single source of truth for all verified portfolio content.
  */
 
 import {
@@ -10,6 +9,7 @@ import {
   FiLinkedin,
   FiMail,
   FiExternalLink,
+  FiCpu,
 } from "react-icons/fi";
 import {
   SiReact,
@@ -20,44 +20,65 @@ import {
   SiNodedotjs,
   SiExpress,
   SiPython,
+  SiFlask,
   SiMongodb,
   SiMysql,
   SiPostgresql,
+  SiScikitlearn,
+  SiOllama,
   SiGit,
   SiGithub,
   SiLinux,
+  SiDocker,
+  SiVercel,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa";
-import profile from "../assets/images/profile.png";
+import { FaJava, FaTree } from "react-icons/fa";
+import { VscVscode } from "react-icons/vsc";
+
+import profileWebp from "../assets/images/profile.webp";
+import profilePng from "../assets/images/profile.png";
+
 export const owner = {
-  name: "Sudharsan K",
+  name: "Sudharsan K.",
+  shortName: "Sudharsan",
   initials: "SK",
-  roles: ["susa","Full Stack Developer"],
+  headline: "Full Stack Developer | AI Application Developer",
   tagline:
-    "I build fast, accessible, production-grade interfaces — then wire them into full stack systems that hold up under real traffic.",
+    "I build practical web applications and AI-powered solutions using modern technologies. I enjoy developing user-focused products, exploring new technologies, and solving real-world problems through software.",
   location: "Tamil Nadu, India",
   email: "ksudharsan233@gmail.com",
   resumeUrl: "/resume.pdf",
-  profileImage: profile,
-  openToWork: true,
+  profileWebp,
+  profileImage: profilePng,
+  statusLabel: "B.Tech IT '27 · Open to Software Developer Roles",
+  education: {
+    degree: "B.Tech Information Technology",
+    college: "University College of Engineering, Villupuram",
+    period: "2023 – 2027",
+    graduationYear: 2027,
+    cgpa: 8.05,
+  },
 };
 
 export const socialLinks = [
   {
     id: "github",
     label: "GitHub",
+    handle: "github.com/susa2003",
     href: "https://github.com/susa2003",
     icon: FiGithub,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/sudharsan-k-60861122a",
+    handle: "linkedin.com/in/sudharsan-k-60861122a",
+    href: "https://www.linkedin.com/in/sudharsan-k-60861122a/",
     icon: FiLinkedin,
   },
   {
     id: "email",
     label: "Email",
+    handle: "ksudharsan233@gmail.com",
     href: "mailto:ksudharsan233@gmail.com",
     icon: FiMail,
   },
@@ -72,43 +93,38 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const heroStats = [
-  { id: "projects", value: 4, suffix: "+", label: "Projects" },
-  { id: "tech", value: 15, suffix: "+", label: "Technologies" },
-  { id: "experience", value: 1, suffix: "+", label: "Internships" },
-];
-
 /* --------------------------------------------------------------------------
-   SKILLS — grouped by category, rendered as interactive cards (no progress bars)
+   SKILLS — grouped by category, without arbitrary proficiency bars
    -------------------------------------------------------------------------- */
 export const skillCategories = [
   {
     id: "frontend",
     title: "Frontend",
-    description: "Interfaces that feel instant and look intentional.",
+    description: "Responsive interfaces built with clean semantic markup and modern UI state.",
     skills: [
-      { name: "React", icon: SiReact, color: "#61DAFB" },
-      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
       { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
       { name: "CSS3", icon: SiCss, color: "#1572B6" },
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "React.js", icon: SiReact, color: "#61DAFB" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
     ],
   },
   {
     id: "backend",
     title: "Backend",
-    description: "APIs and services designed to scale without drama.",
+    description: "REST APIs, server-side logic, and application workflows across Node.js, Python, and Java.",
     skills: [
       { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-      { name: "Express.js", icon: SiExpress, color: "#F1F1F1" },
-      { name: "Java", icon: FaJava, color: "#F89820" },
+      { name: "Express.js", icon: SiExpress, color: "#F1F5F9" },
       { name: "Python", icon: SiPython, color: "#3776AB" },
+      { name: "Java", icon: FaJava, color: "#F89820" },
+      { name: "Flask", icon: SiFlask, color: "#E2E8F0" },
     ],
   },
   {
     id: "database",
     title: "Database",
-    description: "Schemas and queries that stay fast as data grows.",
+    description: "Relational and document schemas for web applications and data-driven workflows.",
     skills: [
       { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
       { name: "MySQL", icon: SiMysql, color: "#4479A1" },
@@ -116,154 +132,289 @@ export const skillCategories = [
     ],
   },
   {
+    id: "ai-ml",
+    title: "AI / ML",
+    description: "Practical ML classification models, RAG pipelines, and local LLM integrations.",
+    skills: [
+      { name: "Machine Learning", icon: SiScikitlearn, color: "#F7931E" },
+      { name: "Random Forest", icon: FaTree, color: "#10E88F" },
+      { name: "AI Application Development", icon: FiCpu, color: "#00D9FF" },
+      { name: "Ollama / Local LLM", icon: SiOllama, color: "#E2E8F0" },
+    ],
+  },
+  {
     id: "tools",
-    title: "Tools",
-    description: "The workflow that keeps everything shippable.",
+    title: "Tools & Platforms",
+    description: "Daily version control, containerization, and deployment tooling.",
     skills: [
       { name: "Git", icon: SiGit, color: "#F05032" },
-      { name: "GitHub", icon: SiGithub, color: "#F1F1F1" },
+      { name: "GitHub", icon: SiGithub, color: "#F1F5F9" },
       { name: "Linux", icon: SiLinux, color: "#FCC624" },
+      { name: "Docker", icon: SiDocker, color: "#2496ED" },
+      { name: "Vercel", icon: SiVercel, color: "#F1F5F9" },
+      { name: "VS Code", icon: VscVscode, color: "#007ACC" },
     ],
   },
 ];
 
 /* --------------------------------------------------------------------------
-   EXPERIENCE — professional timeline
+   EXPERIENCE — verified internships and responsibilities
    -------------------------------------------------------------------------- */
 export const experience = [
   {
-    id: "ifp",
-    company: "French Institute of Pondicherry (IFP)",
-    role: "Web Development Intern — Wagtail CMS",
-    period: "2025",
-    type: "Internship",
+    id: "thiranax",
+    company: "Thiranax",
+    role: "Full Stack Development Intern",
+    period: "2026",
+    type: "Remote Internship",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Git"],
+    credentialUrl:
+      "https://drive.google.com/file/d/17Ojq5_bZfslnDRobF8l6YSU5QxpEssyq/view?usp=sharing",
     description:
-      "Worked on maintaining and improving the organization's website using Wagtail CMS, Django, and PostgreSQL, with a focus on content management and search functionality.",
+      "Worked on full-stack web application development, building end-to-end features across frontend interfaces, backend REST APIs, database persistence, and GitHub workflows.",
     highlights: [
-      "Worked with Wagtail CMS to maintain and enhance the organization's website.",
-      "Improved the website's search functionality, especially incorrect search results from the PostgreSQL-backed search.",
-      "Added and enhanced content fields/features in the CMS based on website requirements.",
-      "Worked with Django/Wagtail and PostgreSQL while making website improvements.",
+      "Built full-stack web applications including Portfolio CMS, E-Commerce Website, Blog Website, and Task Management System.",
+      "Implemented frontend-backend API integration and database models for user-facing workflows.",
+      "Used Git and GitHub for structured version control across multiple project repositories.",
     ],
   },
   {
-    id: "thirnax",
-    company: "Thiranax",
-    role: "Full Stack Development Intern — Remote",
+    id: "lumina",
+    company: "Lumina Datamatics",
+    role: "Data Mining Intern",
     period: "2026",
     type: "Internship",
+    stack: ["Data Mining", "Data Processing", "Data Accuracy"],
+    credentialUrl:
+      "https://drive.google.com/file/d/1oPmVU1jOQq5PzAkozGYr0soEd7EYshKj/view?usp=sharing",
     description:
-      "Worked on multiple full-stack web applications, gaining hands-on experience in frontend and backend development, database integration, and version control.",
+      "Completed an internship focused on data mining concepts, structured data processing workflows, and maintaining precision across data-oriented tasks.",
     highlights: [
-      "Developed and worked on multiple web applications during the internship.",
-      "Built a Portfolio CMS, E-Commerce Website, Blog Website, and Task Management System.",
-      "Worked with Git/GitHub for version control and project development.",
-      "Applied frontend and backend technologies to build and improve the applications.",
+      "Gained practical exposure to core data mining concepts and structured data processing workflows.",
+      "Developed attention to detail and consistency while handling data accuracy requirements.",
     ],
   },
-];
-
-export const aboutCounters = [
-  { id: "projects", value: 4, suffix: "+", label: "Projects Shipped" },
-  { id: "internships", value: 2, suffix: "", label: "Internships" },
-  { id: "stacks", value: 3, suffix: "", label: "Full Stacks" },
-  { id: "commits", value: 200, suffix: "+", label: "Commits" },
+  {
+    id: "ifp",
+    company: "French Institute of Pondicherry (IFP)",
+    role: "Web Development Intern",
+    period: "2025",
+    type: "Internship",
+    stack: ["Wagtail CMS", "Django", "PostgreSQL"],
+    credentialUrl:
+      "https://drive.google.com/file/d/16ky4NOFSFoqG9lrLgYALtuoVPwn0Qs8d/view?usp=sharing",
+    description:
+      "Maintained and improved the organization's web platform using Wagtail CMS, Django, and PostgreSQL, focusing on content structure and search reliability.",
+    highlights: [
+      "Maintained and updated website features within Wagtail CMS and Django.",
+      "Enhanced CMS content fields to align with evolving organizational publishing requirements.",
+      "Investigated and improved PostgreSQL-backed search behavior to reduce inaccurate search results.",
+    ],
+  },
 ];
 
 /* --------------------------------------------------------------------------
-   PROJECTS — premium case-study style cards
+   PROJECTS — curated & verified from github.com/susa2003 repositories
    -------------------------------------------------------------------------- */
 export const projects = [
-  
   {
     id: "portfolio-cms",
     title: "Portfolio CMS",
-    category: "Content Platform",
+    category: "Full Stack",
     description:
-      "A headless content system that lets developers manage portfolio content — projects, skills, experience — without touching code.",
+      "A content management system enabling developers to create, edit, and organize portfolio projects and profile sections through an admin dashboard.",
     problem:
-      "Updating a hardcoded portfolio required a redeploy for every content change, slowing down iteration.",
+      "Updating a static portfolio required editing source code and redeploying for every minor project or bio update.",
     solution:
-      "Built a lightweight CMS with a REST API and admin dashboard, decoupling content from the presentation layer entirely.",
-    tech: ["React", "Node.js", "Express.js", "MySQL"],
-    githubUrl: "https://github.com/susa2003/portfolio-cms", //https://github.com/susa2003/portfolio-cms
+      "Built a decoupled React + Express + MongoDB CMS with JWT admin authentication, Cloudinary media uploads, and REST endpoints.",
+    tech: ["React.js", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
+    githubUrl: "https://github.com/susa2003/portfolio-cms",
     liveUrl: "https://portfolio-cms-delta-two.vercel.app",
-     image: "/projects/portfolio-cms.png",
+    image: "/projects/portfolio-cms.png",
     featured: true,
+  },
+  {
+    id: "codesentinel-ai",
+    title: "CodeSentinel AI",
+    category: "AI & ML",
+    description:
+      "An AI-assisted code review and static analysis platform that inspects uploaded repositories or source files for bugs, security risks, and cross-file dependency issues.",
+    problem:
+      "Manual code reviews miss subtle security patterns, cross-module breaks, and unsafe constructs across multi-file projects.",
+    solution:
+      "Combined deterministic Python AST, Ruff, Bandit, and polyglot pattern engines with ZipSlip-safe ingestion and line-verified LLM findings.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "SQLite", "Docker"],
+    githubUrl: "https://github.com/susa2003/CodeSentinel-AI",
+    image: "/projects/codesentinel-ai.svg",
+    featured: false,
+  },
+  {
+    id: "citewise-ai",
+    title: "CiteWise AI",
+    category: "AI & ML",
+    description:
+      "An evidence-first research paper workspace designed to extract academic PDFs page by page and ground retrieval answers in exact source citations.",
+    problem:
+      "Generic document Q&A tools often blur model-generated assumptions with what a research paper actually states.",
+    solution:
+      "Built page-level PDF extraction with pdfplumber, BM25 and optional ChromaDB retrieval, and explicit provenance tracking with PDF/DOCX export.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "SQLAlchemy", "ChromaDB"],
+    githubUrl: "https://github.com/susa2003/CiteWise",
+    image: "/projects/citewise-ai.svg",
+    featured: false,
+  },
+  {
+    id: "greenair-ai",
+    title: "GreenAir AI",
+    category: "AI & ML",
+    description:
+      "An environmental analytics and machine learning platform for exploring air-quality trends, classifying pollutant severity, and generating AI-assisted insights.",
+    problem:
+      "Raw pollutant readings across multiple gases and particulates are hard for everyday users to interpret quickly.",
+    solution:
+      "Trained a Scikit-learn classification pipeline across 6 pollutants (PM2.5, PM10, NO2, CO, SO2, O3) paired with an interactive Recharts dashboard and AI assistant.",
+    tech: ["React", "TypeScript", "Python", "FastAPI", "Machine Learning", "SQLite"],
+    githubUrl: "https://github.com/susa2003/GreenAir-AI",
+    image: "/projects/greenair-ai.svg",
+    featured: false,
+  },
+  {
+    id: "ai-hr-recruitment-agent",
+    title: "AI HR Recruitment Agent",
+    category: "AI & ML",
+    description:
+      "An AI-assisted recruitment workspace for resume screening, job-role matching, interview question generation, and RAG-powered knowledge base Q&A.",
+    problem:
+      "Screening resumes manually and tailoring technical interview questions against role requirements is repetitive and time-consuming.",
+    solution:
+      "Built a FastAPI + React application integrating Retrieval-Augmented Generation (RAG) and ChromaDB to match resumes and generate role-relevant interview questions.",
+    tech: ["React", "Tailwind CSS", "Python", "FastAPI", "RAG", "ChromaDB"],
+    githubUrl: "https://github.com/susa2003/AI-HR-Recruitment-Agent",
+    image: "/projects/ai-hr-agent.svg",
+    featured: false,
   },
   {
     id: "task-management",
     title: "Task Management System",
-    category: "Productivity Tool",
+    category: "Full Stack",
     description:
-      "A Kanban-style task manager with team boards, due dates, and activity tracking built for small engineering teams.",
+      "A full-stack MERN task management application enabling authenticated users to create, edit, filter, and track tasks across pending and completed states.",
     problem:
-      "Small teams needed lightweight task tracking without the overhead and cost of enterprise project management tools.",
+      "Managing daily engineering tasks across scattered notes makes progress tracking and prioritization difficult.",
     solution:
-      "Implemented a drag-and-drop board with real-time state sync, activity logs, and per-user task ownership.",
-    tech: ["React", "JavaScript", "Node.js", "MongoDB"],
+      "Implemented JWT-authenticated user accounts, RESTful task CRUD endpoints in Express/MongoDB, and a filterable React + Tailwind interface.",
+    tech: ["React.js", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
     githubUrl: "https://github.com/susa2003/task-manager",
-    //liveUrl: "https://task-manager-demo.vercel.app",
-    featured: false,
-  },
-  {
-    id: "blog-website",
-    title: "Blog Website",
-    category: "Publishing Platform",
-    description:
-      "A full-featured blogging platform with markdown authoring, tagging, and a clean, distraction-free reading experience.",
-    problem:
-      "Writers wanted a fast, ad-free publishing space with full control over their content and presentation.",
-    solution:
-      "Built a markdown-based CMS with server-side rendering for SEO, tag-based discovery, and a minimal reading UI.",
-    tech: ["React", "Express.js", "MongoDB", "Tailwind CSS"],
-    githubUrl: "https://github.com/susa2003/blog",
-    //liveUrl: "https://blog-demo.vercel.app",
+    image: "/projects/task-manager.svg",
     featured: false,
   },
   {
     id: "ecommerce",
-    title: "E-Commerce Website",
-    category: "Retail Platform",
+    title: "ShopEase — E-Commerce Website",
+    category: "Full Stack",
     description:
-      "A full online storefront with product catalog, cart, checkout flow, and an admin panel for inventory management.",
+      "A full-stack MERN e-commerce storefront featuring product browsing, cart persistence, checkout flow, order history, and an admin management view.",
     problem:
-      "Small retailers needed an affordable, customizable storefront instead of locking into a fixed SaaS platform.",
+      "Small online stores need a cohesive storefront and order management backend without heavy SaaS lock-in.",
     solution:
-      "Built a complete storefront with product search, cart persistence, secure checkout, and an inventory dashboard for admins.",
-    tech: ["React", "Node.js", "Express.js", "PostgreSQL"],
+      "Built a React + Tailwind client backed by Express REST APIs, Mongoose product/order models, and bcrypt/JWT authentication.",
+    tech: ["React.js", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
     githubUrl: "https://github.com/susa2003/E-commerce",
-    //liveUrl: "https://ecommerce-demo.vercel.app",
+    image: "/projects/ecommerce.svg",
+    featured: false,
+  },
+  {
+    id: "blog-website",
+    title: "KnowWell — Blog Website",
+    category: "Full Stack",
+    description:
+      "A full-stack blogging and publishing platform where writers publish posts, manage content behind protected routes, and readers engage via comments.",
+    problem:
+      "Independent writers need a clean, distraction-free platform with full ownership of posts, authentication, and discussions.",
+    solution:
+      "Developed a MERN publishing application with React Context authentication, protected authoring routes, and comment endpoints in MongoDB.",
+    tech: ["React.js", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
+    githubUrl: "https://github.com/susa2003/blog",
+    image: "/projects/blog-website.svg",
     featured: false,
   },
 ];
 
 /* --------------------------------------------------------------------------
-   CERTIFICATES
+   CERTIFICATES — verified internships & completed credentials
    -------------------------------------------------------------------------- */
 export const certificates = [
   {
     id: "cert-ifp",
-    title: "Internship Certificate",
-    issuer: "French Institute of Pondicherry",
+    title: "Wagtail CMS Internship Certificate",
+    issuer: "French Institute of Pondicherry (IFP)",
     date: "2025",
-    credentialUrl: "https://drive.google.com/file/d/16ky4NOFSFoqG9lrLgYALtuoVPwn0Qs8d/view?usp=sharing",
+    credentialUrl:
+      "https://drive.google.com/file/d/16ky4NOFSFoqG9lrLgYALtuoVPwn0Qs8d/view?usp=sharing",
   },
-
   {
     id: "cert-thiranax",
     title: "Full Stack Development Internship",
     issuer: "Thiranax",
     date: "2026",
-    credentialUrl: "https://drive.google.com/file/d/17Ojq5_bZfslnDRobF8l6YSU5QxpEssyq/view?usp=sharing",
+    credentialUrl:
+      "https://drive.google.com/file/d/17Ojq5_bZfslnDRobF8l6YSU5QxpEssyq/view?usp=sharing",
   },
-
   {
     id: "cert-lumina",
     title: "Data Mining Internship",
     issuer: "Lumina Datamatics",
     date: "2026",
-    credentialUrl: "https://drive.google.com/file/d/1oPmVU1jOQq5PzAkozGYr0soEd7EYshKj/view?usp=sharing",
+    credentialUrl:
+      "https://drive.google.com/file/d/1oPmVU1jOQq5PzAkozGYr0soEd7EYshKj/view?usp=sharing",
+  },
+  {
+    id: "cert-novitech",
+    title: "30 Days MasterClass in AI",
+    issuer: "NoviTech R&D Pvt. Ltd.",
+    date: "Completed",
+    credentialUrl: null,
+  },
+  {
+    id: "cert-ibm",
+    title: "Artificial Intelligence Certificate",
+    issuer: "IBM",
+    date: "Completed",
+    credentialUrl: null,
+  },
+  {
+    id: "cert-naan-mudhalvan",
+    title: "Cloud Engineering",
+    issuer: "Naan Mudhalvan",
+    date: "Completed",
+    credentialUrl: null,
+  },
+];
+
+/* --------------------------------------------------------------------------
+   VERIFIED METRICS — dynamically derived or directly verified from resume/data
+   -------------------------------------------------------------------------- */
+export const heroStats = [
+  { id: "projects", value: projects.length, suffix: "", label: "Selected Projects" },
+  { id: "internships", value: experience.length, suffix: "", label: "Internships" },
+  {
+    id: "graduation",
+    value: owner.education.graduationYear,
+    suffix: "",
+    label: "B.Tech IT Grad",
+  },
+];
+
+export const aboutCounters = [
+  { id: "projects", value: projects.length, suffix: "", label: "Verified Projects" },
+  { id: "internships", value: experience.length, suffix: "", label: "Internships Completed" },
+  { id: "certificates", value: certificates.length, suffix: "", label: "Verified Certificates" },
+  {
+    id: "cgpa",
+    value: owner.education.cgpa,
+    decimals: 2,
+    suffix: "/10",
+    label: "B.Tech IT CGPA",
   },
 ];
 

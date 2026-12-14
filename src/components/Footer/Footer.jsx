@@ -5,9 +5,8 @@ import { owner, navLinks } from "../../data/portfolioData";
 /**
  * Footer
  * ----------------------------------------------------------------------------
- * Closing section of the page: brand mark, quick nav, socials, and a
- * copyright line. Kept visually quiet (no aurora/glass) so it reads as a
- * calm full stop after the Contact CTA rather than competing with it.
+ * Closing band of the page: brand mark, quick navigation, social links,
+ * and copyright notice.
  */
 function Footer() {
   const year = new Date().getFullYear();
@@ -23,8 +22,7 @@ function Footer() {
             Sudharsan<span className="text-primary">.</span>
           </a>
           <p className="mt-2 max-w-xs text-sm text-text-muted">
-             Full Stack Developer, building premium web
-            experiences.
+            {owner.headline} &mdash; {owner.location}.
           </p>
         </div>
 
@@ -32,7 +30,10 @@ function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition-colors hover:text-primary">
+                <a
+                  href={link.href}
+                  className="transition-colors hover:text-primary"
+                >
                   {link.label}
                 </a>
               </li>
@@ -45,7 +46,7 @@ function Footer() {
 
       <Container className="border-t border-border-glass py-6">
         <p className="text-center text-xs text-text-muted sm:text-left">
-          © {year} {owner.name}. All rights reserved. Built with React &amp; a lot of coffee.
+          &copy; {year} {owner.name} Built with React, Tailwind CSS &amp; Framer Motion.
         </p>
       </Container>
     </footer>

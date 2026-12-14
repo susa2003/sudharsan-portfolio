@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sudharsank.dev/sitemap.xml
+Sitemap: https://sudharsan-portfolio-lovat.vercel.app/sitemap.xml
