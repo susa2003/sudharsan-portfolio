@@ -370,24 +370,29 @@ export const certificates = [
   },
   {
     id: "cert-novitech",
-    title: "30 Days MasterClass in AI",
-    issuer: "NoviTech R&D Pvt. Ltd.",
-    date: "Completed",
-    credentialUrl: null,
+    title: "30 Days MasterClass in Artificial Intelligence",
+    issuer: "NoviTech R&D Private Limited",
+    date: "June 22 – July 25, 2026",
+    credentialUrl:
+      "https://drive.google.com/file/d/1aS7areHw5I__VoJfI0XA9XDhndCtCcyc/view?usp=drive_link",
   },
   {
     id: "cert-ibm",
-    title: "Artificial Intelligence Certificate",
-    issuer: "IBM",
-    date: "Completed",
-    credentialUrl: null,
+    title: "Getting Started with Artificial Intelligence",
+    issuer: "IBM SkillsBuild",
+    date: "July 23, 2026",
+    credentialUrl:
+      "https://drive.google.com/file/d/1Yf0D1qDCPx_xa3ICJ2oYoT439TVB57sJ/view?usp=drive_link",
+    verificationUrl:
+      "https://www.credly.com/badges/9aae90b2-457d-49d5-9fe1-9a228736e1b3",
   },
   {
     id: "cert-naan-mudhalvan",
     title: "Cloud Engineering",
     issuer: "Naan Mudhalvan",
     date: "Completed",
-    credentialUrl: null,
+    credentialUrl:
+      "https://drive.google.com/file/d/140gZ-GsNp3OW9h8uJ9FVJZA81IwHEvng/view?usp=drive_link",
   },
 ];
 
