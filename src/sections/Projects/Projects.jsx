@@ -11,21 +11,17 @@ const categories = ["All", "Full Stack", "AI & ML"];
 /**
  * Projects
  * ----------------------------------------------------------------------------
- * Filterable showcase of verified full-stack and AI/ML projects inspected
- * directly from github.com/susa2003.
+ * Filterable showcase of verified full-stack and AI/ML projects rendered in a
+ * uniform, equal-sized responsive grid.
  */
 function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const filteredProjects = useMemo(() => {
-    const base =
-      activeCategory === "All"
-        ? projects
-        : projects.filter((p) => p.category === activeCategory);
-
-    const featured = base.filter((p) => p.featured);
-    const rest = base.filter((p) => !p.featured);
-    return [...featured, ...rest];
+    if (activeCategory === "All") {
+      return projects;
+    }
+    return projects.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
 
   return (
@@ -71,7 +67,7 @@ function Projects() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {filteredProjects.map((project, i) => (
             <motion.div
               key={project.id}
@@ -83,16 +79,9 @@ function Projects() {
                 delay: (i % 4) * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={cn(
-                project.featured &&
-                  activeCategory === "All" &&
-                  "lg:col-span-2"
-              )}
+              className="h-full"
             >
-              <ProjectCard
-                project={project}
-                featured={Boolean(project.featured && activeCategory === "All")}
-              />
+              <ProjectCard project={project} />
             </motion.div>
           ))}
         </div>

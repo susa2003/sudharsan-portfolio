@@ -77,7 +77,7 @@ function GlassCard({
         />
       )}
 
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 flex-1">{children}</div>
     </MotionTag>
   );
 }
